@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JUROS ANDRÉ</title>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #000, #c00);
+        color: white;
+        text-align: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      h1 {
+        font-size: 2.3em;
+        margin-top: 30px;
+        color: #ffcc00;
+        text-shadow: 0 0 10px #000;
+      }
+
+      p {
+        font-size: 1.1em;
+        margin-bottom: 20px;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.5);
+        border-radius: 15px;
+      }
+
+      .checkbox-list {
+        text-align: left;
+        margin: 20px 0;
+      }
+
+      label {
+        display: block;
+        font-size: 1.1em;
+        margin-bottom: 10px;
+        cursor: pointer;
+      }
+
+      input[type="checkbox"] {
+        transform: scale(1.2);
+        margin-right: 10px;
+      }
+
+      #pontos {
+        font-size: 1.4em;
+        margin-top: 20px;
+        font-weight: bold;
+        color: #ffcc00;
+      }
+
+      button {
+        background-color: #ff0000;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 15px;
+      }
+
+      button:hover {
+        background-color: #cc0000;
+        transform: scale(1.05);
+      }
+
+      input[type="text"] {
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        width: 80%;
+        font-size: 1em;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 15px;
+        max-height: 150px;
+        overflow-y: auto;
+      }
+
+      li {
+        background: rgba(255, 255, 255, 0.1);
+        border-left: 4px solid #ff0000;
+        padding: 8px;
+        margin: 5px;
+        border-radius: 5px;
+        animation: fadeIn 0.4s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .flamengo-logo {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        width: 90px;
+        opacity: 0.8;
+      }
+
+      #playButton {
+        background-color: #ffcc00;
+        color: black;
+        font-weight: bold;
+        border-radius: 10px;
+      }
+
+      #playButton:hover {
+        background-color: #ffdb4d;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📈 JUROS ANDRÉ</h1>
+    <p>
+      Dia 22/11 nosso rolê... caso seja desmarcado, os juros vão somar, viu? 😏
+    </p>
+
+    <div class="container">
+      <h2>Missões de Juros</h2>
+      <div class="checkbox-list">
+        <label><input type="checkbox" value="10" /> Bebermos juntos 🍻</label>
+        <label
+          ><input type="checkbox" value="20" /> Se não saiu a primeira vez,
+          agora tem que marcar mais 2 vezes
+        </label>
+        <label
+          ><input type="checkbox" value="15" /> Vai ter que compensar com um
+          café comigo ☕</label
+        >
+        <label
+          ><input type="checkbox" value="25" /> Vai ter que assistir um jogo
+          comigo e torcer pro meu time ❤️🖤</label
+        >
+        <label
+          ><input type="checkbox" value="20" /> Só aceito pagamento em boa
+          companhia
+        </label>
+        <label
+          ><input type="checkbox" value="15" /> Juros de me deixar escolher o
+          próximo rolê
+        </label>
+        <label
+          ><input type="checkbox" value="10" /> Juros de playlist compartilhada
+          🎧</label
+        >
+        <label
+          ><input type="checkbox" value="25" /> Juros de uma ida ao estádio com
+          o Mengo
+        </label>
+      </div>
+
+      <p id="pontos">Total de juros acumulados: 0 💸</p>
+
+      <hr />
+      <h3>Adicionar novo juro personalizado</h3>
+      <input
+        type="text"
+        id="juroInput"
+        placeholder="Digite o motivo do juro..."
+      />
+      <br />
+      <button onclick="adicionarJuro()">Adicionar 🔥</button>
+
+      <ul id="listaJuros"></ul>
+    </div>
+
+    <button id="playButton">🔊 Ativar Som do Mengo</button>
+
+    <audio id="musica" loop>
+      <source
+        src="Tropa Do Mengo Bolado - DJ Br da Tijuca [U8t7ZsXV7Bo].mp3"
+        type="audio/mp3"
+      />
+    </audio>
+
+    <img
+      class="flamengo-logo"
+      src="https://upload.wikimedia.org/wikipedia/commons/6/63/Flamengo_braz_logo.svg"
+      alt="Flamengo"
+    />
+
+    <script>
+      const musica = document.getElementById("musica");
+      const playButton = document.getElementById("playButton");
+
+      playButton.addEventListener("click", () => {
+        musica.play();
+        playButton.style.display = "none";
+      });
+
+      let pontos = 0;
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+      const pontosDisplay = document.getElementById("pontos");
+
+      checkboxes.forEach((box) => {
+        box.addEventListener("change", () => {
+          if (box.checked) {
+            pontos += parseInt(box.value);
+          } else {
+            pontos -= parseInt(box.value);
+          }
+          pontosDisplay.textContent = `Total de juros acumulados: ${pontos} 💸`;
+        });
+      });
+
+      let contador = 0;
+      function adicionarJuro() {
+        const input = document.getElementById("juroInput");
+        const texto = input.value.trim();
+        if (texto === "") return alert("Coloca o motivo do juro aí 😏");
+
+        contador++;
+        const lista = document.getElementById("listaJuros");
+        const item = document.createElement("li");
+        item.textContent = `${contador}º juro – ${texto}`;
+        lista.appendChild(item);
+        input.value = "";
+      }
+    </script>
+  </body>
+</html>
